@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #000;
+            background-color: #fff;
+            width: 210mm;
+            /* A4 width */
+            height: 297mm;
+            /* A4 height */
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Slanted Header Gradient Background */
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 400px;
+            /* Adjust height based on design */
+            background: linear-gradient(135deg, #a4e5bc 0%, #68b8cf 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 65%, 0 100%);
+            z-index: 1;
+        }
+
+        .footer-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #68b8cf 0%, #a4e5bc 100%);
+            clip-path: polygon(0 80%, 100% 0, 100% 100%, 0 100%);
+            z-index: 1;
+        }
+
+        /* Content Container overlay */
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 40px;
+        }
+
+        /* Header Text Area */
+        header {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .invoice-title {
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .header-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .info-block {
+            flex: 1;
+        }
+
+        .info-label {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            font-size: 20px;
+            font-weight: 400;
+        }
+
+        .sender-block {
+            text-align: left;
+            flex: 1;
+        }
+
+        .sender-block .sender-name {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .sender-block .sender-abn {
+            font-size: 14px;
+            font-family: serif;
+            /* Matches design font slightly */
+        }
+
+        .attn-block {
+            margin-top: 20px;
+        }
+
+        .attn-label {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .attn-value {
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        /* Main Table Section */
+        main {
+            margin-top: 150px;
+            /* Push below the slanted header */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th {
+            text-align: left;
+            color: #1a6e3e;
+            /* Dark green from design */
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            padding-bottom: 20px;
+            border-bottom: 2px solid transparent;
+        }
+
+        /* Adjust columns width */
+        th:nth-child(1),
+        td:nth-child(1) {
+            width: 65%;
+        }
+
+        th:nth-child(2),
+        td:nth-child(2) {
+            width: 17.5%;
+        }
+
+        th:nth-child(3),
+        td:nth-child(3) {
+            width: 17.5%;
+        }
+
+        td {
+            padding: 10px 0;
+            font-size: 14px;
+            font-weight: 600;
+            vertical-align: middle;
+            border: 1px solid #ccc;
+            /* Table cell borders */
+            padding-left: 10px;
+        }
+
+        .table-row {
+            margin-top: 10px;
+        }
+
+        .currency-symbol {
+            display: inline-block;
+            width: 15px;
+        }
+
+        /* Total Section */
+        .totals-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-top: 0;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .total-label {
+            font-size: 14px;
+            font-weight: 400;
+            color: #333;
+            padding: 5px 15px;
+            text-align: right;
+        }
+
+        .total-box {
+            width: 17.5%;
+            border: 1px solid #ccc;
+            border-top: none;
+            padding: 5px 10px;
+            text-align: right;
+            font-size: 14px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        /* Footer / Bank Details */
+        footer {
+            margin-top: 100px;
+            font-size: 12px;
+            color: #444;
+            line-height: 1.5;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-bg"></div>
+    <div class="footer-bg"></div>
+    <div class="content">
+        <header>
+            <div class="invoice-title">INVOICE</div>
+
+            <div class="header-info-row">
+                <div class="info-block">
+                    <div class="info-label">Date</div>
+                    <div class="info-value">{{date}}</div>
+                </div>
+                <div class="info-block">
+                    <div class="info-label">Invoice No</div>
+                    <div class="info-value">{{invoice_number}}</div>
+                </div>
+                <div class="sender-block">
+                    <div class="sender-name">{{sender.name}}</div>
+                    <div class="sender-abn">ABN: {{sender.abn}}</div>
+                </div>
+            </div>
+
+            <div class="attn-block">
+                <div class="attn-label">Attentions To</div>
+                <div class="attn-value">
+                    {{#if recipient.address}}
+                    {{#each recipient.address}}
+                    {{this}}<br>
+                    {{/each}}
+                    {{else}}
+                    {{recipient.name}}<br>
+                    {{#if recipient.company}}{{recipient.company}}<br>{{/if}}
+                    ABN: {{recipient.abn}}
+                    {{/if}}
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Unit Price</th>
+                        <th>Line Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each items}}
+                    <tr>
+                        <td>{{description}}</td>
+                        <td><span class="currency-symbol">$</span>{{unit_price}}</td>
+                        <td><span class="currency-symbol">$</span>{{line_total}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+            <div class="totals-container">
+                {{#if subtotal}}
+                <div class="total-row">
+                    <div class="total-label">Subtotal</div>
+                    <div class="total-box"><span class="currency-symbol">$</span>{{subtotal}}</div>
+                </div>
+                {{/if}}
+                <div class="total-row">
+                    <div class="total-label">Total</div>
+                    <div class="total-box"><span class="currency-symbol">$</span>{{total}}</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div>Bank Details:</div>
+            <div>Bank: {{bank_details.bank}}</div>
+            <div>Account Name: {{bank_details.account_name}}</div>
+            <div>BSB No: {{bank_details.bsb_no}}</div>
+            <div>Account No: {{bank_details.account_no}}</div>
+        </footer>
+    </div>
+</body>
+
+</html>

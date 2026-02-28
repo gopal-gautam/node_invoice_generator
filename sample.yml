@@ -1,0 +1,25 @@
+invoice_number: "INV-0001"
+date: "01/01/2026"
+sender:
+  name: "Your Name or Company"
+  abn: "12345678901"
+recipient:
+  address:
+    - "Client Name"
+    - "Client Company"
+    - "Client Address Line 1"
+    - "Client Address Line 2"
+items:
+  - description: "Consulting Services (10 hours)"
+    unit_price: "150.00"
+    line_total: "1500.00"
+  - description: "Server Maintenance"
+    unit_price: "200.00"
+    line_total: "200.00"
+subtotal: "1700.00"
+total: "1700.00"
+bank_details:
+  bank: "Bank Name"
+  account_name: "Account Holder Name"
+  bsb_no: "123-456"
+  account_no: "987654321"

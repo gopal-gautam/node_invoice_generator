@@ -1,0 +1,6 @@
+node_modules/
+*.pdf
+*.yml
+*.yaml
+!sample.yml
+.DS_Store
